@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Gamer Boost Pro</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:#0a0a0a;
+color:white;
+}
+
+/* LOGIN */
+#login{
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+background:linear-gradient(135deg,#000,#001a1a);
+}
+
+.box{
+background:#111;
+padding:25px;
+border-radius:12px;
+box-shadow:0 0 20px cyan;
+text-align:center;
+}
+
+/* APP */
+#app{display:none;padding:10px;}
+
+/* HEADER */
+.header{
+text-align:center;
+font-size:20px;
+color:cyan;
+margin-bottom:10px;
+}
+
+/* CARD */
+.card{
+background:#111;
+padding:10px;
+border-radius:10px;
+margin-top:10px;
+box-shadow:0 0 10px cyan;
+}
+
+/* BUTTON */
+button{
+width:100%;
+padding:10px;
+margin-top:8px;
+border:none;
+border-radius:8px;
+background:cyan;
+cursor:pointer;
+}
+
+/* SWITCH */
+.switch{
+display:flex;
+justify-content:space-between;
+margin-top:6px;
+}
+
+/* SLIDER */
+.slider{width:100%}
+
+/* STATUS */
+#status{
+text-align:center;
+margin-top:5px;
+color:cyan;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="login">
+<div class="box">
+<h2>Gamer Boost Pro</h2>
+<button onclick="enter()">Entrar</button>
+</div>
+</div>
+
+<!-- APP -->
+<div id="app">
+
+<div class="header">GAMER BOOST PRO</div>
+
+<div class="card">
+<h3>🚀 Boost de Performance</h3>
+<button onclick="boost()">ATIVAR BOOST</button>
+<div id="status"></div>
+</div>
+
+<div class="card">
+<h3>🎯 Sensibilidade</h3>
+
+<label>Geral</label>
+<input type="range" class="slider" onchange="save()">
+
+<label>Mira</label>
+<input type="range" class="slider" onchange="save()">
+
+<label>Red Dot</label>
+<input type="range" class="slider" onchange="save()">
+
+</div>
+
+<div class="card">
+<h3>🧠 Perfis Prontos</h3>
+<button onclick="perfil('iniciante')">Iniciante</button>
+<button onclick="perfil('pro')">Pro Player</button>
+<button onclick="perfil('sniper')">Sniper</button>
+</div>
+
+<div class="card">
+<h3>⚙️ Configurações</h3>
+
+<div class="switch"><span>Modo FPS</span><input type="checkbox" onchange="save()"></div>
+<div class="switch"><span>Modo Noturno</span><input type="checkbox" onchange="darkMode()"></div>
+
+</div>
+
+</div>
+
+<script>
+
+function enter(){
+login.style.display="none";
+app.style.display="block";
+}
+
+/* BOOST */
+function boost(){
+let s=document.getElementById("status");
+s.innerText="Otimizando...";
+setTimeout(()=>{
+s.innerText="Desempenho otimizado!";
+},3000);
+}
+
+/* PERFIS */
+function perfil(p){
+alert("Perfil "+p+" aplicado!");
+save();
+}
+
+/* DARK MODE */
+function darkMode(){
+document.body.style.background = document.body.style.background==="black"?"#0a0a0a":"black";
+}
+
+/* SAVE */
+function save(){
+localStorage.setItem("config","salvo");
+}
+
+</script>
+
+</body>
+</html>
